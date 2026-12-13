@@ -253,8 +253,8 @@
   //   DEPLOYED:    date of this push, YYYY-MM-DD.
   // No build step / no package.json — the version is simply baked into this file.
   // ===========================================================================
-  const APP_VERSION = "1.5.3";
-  const DEPLOYED    = "2026-09-27";
+  const APP_VERSION = "1.6.0";
+  const DEPLOYED    = "2026-12-13";
 
   // --- Curated surf beaches (approximate coordinates; API snaps to nearest marine cell) ---
   // `facing` = compass bearing looking straight out to sea from the sand (degrees).
@@ -298,6 +298,18 @@
     { name:"Nadan Beach, Khanom",            region:"Thailand",   lat:9.210,  lon:99.885,   facing:75 },
     { name:"Sichon Beach",                   region:"Thailand",   lat:9.003,  lon:99.912,   facing:70 },
     { name:"Chaweng, Koh Samui",             region:"Thailand",   lat:9.531,  lon:100.063,  facing:95 },
+    // Antigua — home base Jolly Harbour (west), then by drive: SW, NW coast (N winter
+    // groundswell Nov–Mar), south, east Atlantic coast (trade windswell all year).
+    // Island is ~20 km wide: these share 4 marine cells, so wave numbers repeat; facing still differs.
+    { name:"Jolly Beach",                    region:"Antigua",    lat:17.070, lon:-61.893,  facing:260 },
+    { name:"Darkwood Beach",                 region:"Antigua",    lat:17.022, lon:-61.880,  facing:235 },
+    { name:"Hawksbill Bay",                  region:"Antigua",    lat:17.104, lon:-61.896,  facing:285 },
+    { name:"Galley Bay",                     region:"Antigua",    lat:17.118, lon:-61.885,  facing:300 },
+    { name:"Deep Bay / Fort Barrington",     region:"Antigua",    lat:17.130, lon:-61.889,  facing:320 },
+    { name:"Dickenson Bay",                  region:"Antigua",    lat:17.156, lon:-61.846,  facing:300 },
+    { name:"Rendezvous Bay",                 region:"Antigua",    lat:17.014, lon:-61.791,  facing:180 },
+    { name:"Half Moon Bay",                  region:"Antigua",    lat:17.033, lon:-61.677,  facing:110 },
+    { name:"Long Bay",                       region:"Antigua",    lat:17.073, lon:-61.682,  facing:85 },
     // Hawaii
     { name:"Pipeline, Oʻahu",                region:"Hawaii",     lat:21.665, lon:-158.053, facing:325 },
     { name:"Waikiki, Oʻahu",                 region:"Hawaii",     lat:21.276, lon:-157.827, facing:190 },

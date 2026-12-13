@@ -1,5 +1,5 @@
 // Bump CACHE on each shell change so old assets are evicted.
-const CACHE = "swell-shell-v13";
+const CACHE = "swell-shell-v14";
 const SHELL = ["./", "./index.html", "./manifest.json", "./icon.svg"];
 
 self.addEventListener("install", (e) => {
