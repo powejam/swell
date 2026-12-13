@@ -197,6 +197,8 @@
       <span class="body"><span class="v"><span id="sDir">–</span> <span class="arrow" id="sArrowG">↑</span></span><span class="note" id="nDir"></span></span></div>
     <div class="cond"><span class="tl" id="tlWater"></span><span class="k">Water</span>
       <span class="body"><span class="v" id="sWater">–<span class="u">°C</span></span><span class="note" id="nWater"></span></span></div>
+    <div class="cond"><span class="tl" id="tlFamily"></span><span class="k">Family</span>
+      <span class="body"><span class="v" id="sFamily">–</span><span class="note" id="nFamily"></span></span></div>
   </div>
 
   <div class="status" id="status" hidden>
@@ -253,13 +255,14 @@
   //   DEPLOYED:    date of this push, YYYY-MM-DD.
   // No build step / no package.json — the version is simply baked into this file.
   // ===========================================================================
-  const APP_VERSION = "1.6.0";
+  const APP_VERSION = "1.7.0";
   const DEPLOYED    = "2026-12-13";
 
   // --- Curated surf beaches (approximate coordinates; API snaps to nearest marine cell) ---
   // `facing` = compass bearing looking straight out to sea from the sand (degrees).
   // Hand-estimated from the coastline (±20° is fine — wind scoring uses ~90° sectors).
   // It's what lets us call a wind offshore (from ≈ facing+180) vs onshore (from ≈ facing).
+  // `family:false` = reef or heavy break: the Family row always says "watch only" there.
   const BEACHES = [
     // UK — South West only
     { name:"Fistral Beach, Newquay",         region:"SW England", lat:50.416, lon:-5.101,   facing:290 },
@@ -268,12 +271,12 @@
     { name:"Croyde Bay, Devon",              region:"SW England", lat:51.130, lon:-4.240,   facing:275 },
     { name:"Bantham, Devon",                 region:"SW England", lat:50.282, lon:-3.880,   facing:205 },
     // Portugal
-    { name:"Praia do Norte, Nazaré",         region:"Portugal",   lat:39.605, lon:-9.083,   facing:290 },
-    { name:"Supertubos, Peniche",            region:"Portugal",   lat:39.343, lon:-9.366,   facing:210 },
+    { name:"Praia do Norte, Nazaré",         region:"Portugal",   lat:39.605, lon:-9.083,   facing:290, family:false },
+    { name:"Supertubos, Peniche",            region:"Portugal",   lat:39.343, lon:-9.366,   facing:210, family:false },
     { name:"Ribeira d'Ilhas, Ericeira",      region:"Portugal",   lat:38.996, lon:-9.418,   facing:280 },
     { name:"Carcavelos, Lisbon",             region:"Portugal",   lat:38.679, lon:-9.337,   facing:200 },
     // Spain
-    { name:"Mundaka, Basque Country",        region:"Spain",      lat:43.407, lon:-2.699,   facing:350 },
+    { name:"Mundaka, Basque Country",        region:"Spain",      lat:43.407, lon:-2.699,   facing:350, family:false },
     { name:"Zarautz, Basque Country",        region:"Spain",      lat:43.284, lon:-2.170,   facing:340 },
     { name:"Somo, Cantabria",                region:"Spain",      lat:43.470, lon:-3.755,   facing:335 },
     { name:"Rodiles, Asturias",              region:"Spain",      lat:43.525, lon:-5.383,   facing:20 },
@@ -285,7 +288,7 @@
     // Sri Lanka
     { name:"Arugam Bay",                     region:"Sri Lanka",  lat:6.840,  lon:81.836,   facing:120 },
     { name:"Weligama Bay",                   region:"Sri Lanka",  lat:5.972,  lon:80.429,   facing:175 },
-    { name:"Midigama",                       region:"Sri Lanka",  lat:5.966,  lon:80.389,   facing:190 },
+    { name:"Midigama",                       region:"Sri Lanka",  lat:5.966,  lon:80.389,   facing:190, family:false },
     { name:"Hikkaduwa",                      region:"Sri Lanka",  lat:6.137,  lon:80.100,   facing:235 },
     // Thailand — Gulf coast, north to south (small wind swell; biggest Oct–Jan NE monsoon)
     { name:"Cha-am Beach",                   region:"Thailand",   lat:12.799, lon:99.976,   facing:90 },
@@ -304,16 +307,16 @@
     { name:"Jolly Beach",                    region:"Antigua",    lat:17.070, lon:-61.893,  facing:260 },
     { name:"Darkwood Beach",                 region:"Antigua",    lat:17.022, lon:-61.880,  facing:235 },
     { name:"Hawksbill Bay",                  region:"Antigua",    lat:17.104, lon:-61.896,  facing:285 },
-    { name:"Galley Bay",                     region:"Antigua",    lat:17.118, lon:-61.885,  facing:300 },
-    { name:"Deep Bay / Fort Barrington",     region:"Antigua",    lat:17.130, lon:-61.889,  facing:320 },
+    { name:"Galley Bay",                     region:"Antigua",    lat:17.118, lon:-61.885,  facing:300, family:false },
+    { name:"Deep Bay / Fort Barrington",     region:"Antigua",    lat:17.130, lon:-61.889,  facing:320, family:false },
     { name:"Dickenson Bay",                  region:"Antigua",    lat:17.156, lon:-61.846,  facing:300 },
-    { name:"Rendezvous Bay",                 region:"Antigua",    lat:17.014, lon:-61.791,  facing:180 },
+    { name:"Rendezvous Bay",                 region:"Antigua",    lat:17.014, lon:-61.791,  facing:180, family:false },
     { name:"Half Moon Bay",                  region:"Antigua",    lat:17.033, lon:-61.677,  facing:110 },
     { name:"Long Bay",                       region:"Antigua",    lat:17.073, lon:-61.682,  facing:85 },
     // Hawaii
-    { name:"Pipeline, Oʻahu",                region:"Hawaii",     lat:21.665, lon:-158.053, facing:325 },
+    { name:"Pipeline, Oʻahu",                region:"Hawaii",     lat:21.665, lon:-158.053, facing:325, family:false },
     { name:"Waikiki, Oʻahu",                 region:"Hawaii",     lat:21.276, lon:-157.827, facing:190 },
-    { name:"Honolua Bay, Maui",              region:"Hawaii",     lat:21.015, lon:-156.638, facing:340 },
+    { name:"Honolua Bay, Maui",              region:"Hawaii",     lat:21.015, lon:-156.638, facing:340, family:false },
     { name:"Hanalei Bay, Kauaʻi",            region:"Hawaii",     lat:22.205, lon:-159.503, facing:5 }
   ];
   const REGIONS = ["All", ...Array.from(new Set(BEACHES.map(b => b.region)))];
@@ -437,6 +440,35 @@
     return { q: light ? 2 : speed > 25 ? 0 : 1, word: "Cross-shore" };
   }
 
+  // Family rating: is the shore break fun and safe for a family with teenage kids
+  // who swim well but are still learning to bodyboard? Not a surf rating — big
+  // surf is "Watch" (from the sand). Driven by offshore significant wave height
+  // (`wave_height`), knocked down one step by long-period swell (hits harder in the
+  // shallows, stronger rips) or a strong onshore wind. Reef/heavy breaks
+  // (`family:false`) are always watch-only. Weather is optional: no wind data
+  // just means no wind penalty (marine renders alone).
+  function qFamily(h, period, wSpeed, wFrom, beach){
+    if (beach && beach.family === false) return { q: 0, v: "Watch", note: "Reef — watch only" };
+    if (h == null || isNaN(h)) return { q: null, v: "–", note: "" };
+    if (h < 0.3) return { q: 1, v: "Flat", note: "Swim & snorkel" };
+    const LV = [
+      { q: 0, v: "Watch",     note: "Watch from sand" },
+      { q: 1, v: "Care",      note: "Stay close in" },
+      { q: 2, v: "Good",      note: "Bodyboard fun" }
+    ];
+    let lv = h < 1.2 ? 2 : h < 1.8 ? 1 : 0;
+    let why = "";
+    const facing = beach && beach.facing;
+    const onshore = wSpeed != null && wFrom != null && facing != null && wSpeed > 30 &&
+      Math.abs(((wFrom - facing + 540) % 360) - 180) <= 45;
+    if (period != null && period >= 11) why = "Powerful surges";
+    else if (onshore) why = "Strong onshore";
+    if (why && lv > 0) lv--;
+    const r = Object.assign({}, LV[lv]);
+    if (why && lv > 0) r.note = why;
+    return r;
+  }
+
   // Short note shown on each line + fuller tooltip, both indexed by quality 0/1/2.
   const TL_NOTE = {
     swell:  ["Small", "Rideable", "Solid"],
@@ -447,8 +479,11 @@
     swell:  ["Small swell — not much to work with", "Rideable swell", "Solid swell running"],
     period: ["Short-period windswell — choppy, weak", "Medium period — workable", "Long-period groundswell — clean & powerful"],
     dir:    ["Wind working against the surf", "Mixed wind — surfable", "Wind grooming the surf"],
-    water:  ["Cold — bring a good wetsuit", "Cool water", "Warm water — boardies weather"]
+    water:  ["Cold — bring a good wetsuit", "Cool water", "Warm water — boardies weather"],
+    family: ["Not for learners — watch from the beach", "Take care — strong swimmers only, stay close to shore",
+             "Good shore break for teenage learners on bodyboards"]
   };
+  const FAMILY_CAVEAT = " · Based on offshore wave height — sheltered beaches may be calmer. Most beaches have no lifeguard: watch for rips.";
 
   // Paint the four traffic lights + notes from the latest data (grey until data lands).
   function updateLights(){
@@ -472,6 +507,10 @@
     const title = wind.q == null ? "" :
       TL_TITLE.dir[wind.q] + " · wind " + Math.round(w.wind_speed_10m) + " km/h";
     set("Dir", wind.q, wind.word, title);
+
+    const fam = qFamily(c.wave_height, c.wave_period, w.wind_speed_10m, w.wind_direction_10m, currentBeach);
+    $("sFamily").textContent = fam.v;
+    set("Family", fam.q, fam.note, fam.q == null ? "" : TL_TITLE.family[fam.q] + FAMILY_CAVEAT);
   }
 
   // --- WMO weather code -> category / label / icon ---
